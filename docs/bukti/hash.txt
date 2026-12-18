@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 158 packages in 3s
+1804
+3bd2118fed7a6ea9fdd2b1641bffb2dd9fc411f65a79b17e329d7c61e93e6f55  /tmp/tmp.7lWGtN8EZK/hash1
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 158 packages in 3s
+1804
+3bd2118fed7a6ea9fdd2b1641bffb2dd9fc411f65a79b17e329d7c61e93e6f55  /tmp/tmp.7lWGtN8EZK/hash2
+IDENTIK: dua npm ci
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 158 packages in 3s
+3bd2118fed7a6ea9fdd2b1641bffb2dd9fc411f65a79b17e329d7c61e93e6f55  /tmp/tmp.7lWGtN8EZK/hash3
+npm install juga identik

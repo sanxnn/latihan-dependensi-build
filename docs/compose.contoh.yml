@@ -1,0 +1,8 @@
+# Template untuk dua proyek independen. Masing-masing menyediakan Dockerfile sendiri.
+services:
+  a:
+    build: ./service-a
+    ports: ["127.0.0.1:3001:3000"]
+  b:
+    build: ./service-b
+    ports: ["127.0.0.1:3002:3000"]
