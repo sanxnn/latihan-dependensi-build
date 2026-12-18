@@ -13,6 +13,6 @@
     "repro": "bash scripts/repro.sh"
   },
   "devDependencies": {
-    "eslint": "9.39.5"
+    "eslint": "10.17.0"
   }
 }
