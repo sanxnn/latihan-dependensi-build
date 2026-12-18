@@ -37,3 +37,4 @@ docker rm latihan13
 Push main/develop dan pull request memicu empat job. Build mengunggah dist dengan identitas commit. Audit gagal untuk temuan high atau critical. Job Docker memeriksa dua tag dan respons HTTP. Verifikasi instalasi membandingkan dua checksum. Lihat docs/dependencies.md untuk kebijakan pembaruan dan docs/bukti untuk pengujian contoh di Linux. Bukti lokal ini belum mencakup GitHub Actions atau Docker.
 
 Untuk simulasi kegagalan, buat branch baru dari main yang bersih. Tambahkan satu baris sintaks salah di akhir index.js lalu buat PR. Tunggu build gagal sebelum mengembalikan index.js dari main. Tambahkan catatan hasil ke README agar PR menyisakan perubahan. Push ulang dan simpan tautan serta tangkapan layar Actions.
+Pipeline recovery test completed.
