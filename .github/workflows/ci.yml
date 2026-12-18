@@ -1,0 +1,63 @@
+name: Dependency and build checks
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: cd dist && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latihan-app-1.0.0-${{ github.sha }}
+          path: dist/
+          retention-days: 7
+  security-audit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm audit --audit-level=high
+  docker-build:
+    needs: [build, security-audit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker build -t latihan-app:1.0.0 .
+          docker build -t latihan-app:1.0.1 .
+          docker images latihan-app
+          docker run -d --name latihan13 -p 127.0.0.1:3000:3000 latihan-app:1.0.0
+          trap 'docker rm -f latihan13' EXIT
+          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:3000/
+  reproducible-check:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm run repro
+      - run: git diff --exit-code -- package-lock.json
